@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="650.0" prefWidth="900.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.proyecto_pasteleria.ProveedoresController">
+    <children>
+        <VBox spacing="15.0" AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.bottomAnchor="20.0">
+            <children>
+                <Label text="Gestión de Proveedores" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <children>
+                        <TextField fx:id="txtBuscar" promptText="Buscar proveedor..." prefWidth="300.0" style="-fx-padding: 10;" />
+                        <Button text="Buscar" onAction="#buscarProveedor" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button text="+ Nuevo Proveedor" onAction="#nuevoProveedor" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;" />
+                        <Button text="Editar" onAction="#editarProveedor" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;" />
+                        <Button text="Eliminar" onAction="#eliminarProveedor" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;" />
+                    </children>
+                </HBox>
+
+                <!-- CHANGE: Cambiado colEmail a colCorreo y agregada colActivo según tabla real -->
+                <TableView fx:id="tableProveedores" VBox.vgrow="ALWAYS" style="-fx-background-color: white;">
+                    <columns>
+                        <TableColumn fx:id="colIdProveedor" text="ID" prefWidth="50.0" />
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="160.0" />
+                        <TableColumn fx:id="colContacto" text="Contacto" prefWidth="140.0" />
+                        <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="110.0" />
+                        <TableColumn fx:id="colCorreo" text="Correo" prefWidth="180.0" />
+                        <TableColumn fx:id="colDireccion" text="Dirección" prefWidth="170.0" />
+                        <TableColumn fx:id="colActivo" text="Estado" prefWidth="90.0" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

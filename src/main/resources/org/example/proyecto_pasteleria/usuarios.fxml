@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="650.0" prefWidth="800.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.proyecto_pasteleria.UsuariosController">
+    <children>
+        <VBox spacing="15.0" AnchorPane.topAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.bottomAnchor="20.0">
+            <children>
+                <Label text="Gestión de Usuarios del Sistema" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+                <Button fx:id="btnNuevoUsuario" text="+ Nuevo Usuario" onAction="#nuevoUsuario" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;" />
+
+                <TableView fx:id="tableUsuarios" VBox.vgrow="ALWAYS" style="-fx-background-color: white;">
+                    <columns>
+                        <TableColumn fx:id="colIdUsuario" text="ID" prefWidth="60.0" />
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180.0" />
+                        <TableColumn fx:id="colUsuario" text="Usuario" prefWidth="120.0" />
+                        <TableColumn fx:id="colCorreo" text="Correo" prefWidth="180.0" />
+                        <TableColumn fx:id="colRol" text="Rol" prefWidth="100.0" />
+                        <TableColumn fx:id="colSueldo" text="Sueldo" prefWidth="100.0" />
+                        <TableColumn fx:id="colFechaRegistro" text="Fecha Registro" prefWidth="120.0" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

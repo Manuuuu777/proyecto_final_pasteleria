@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DatabaseConnection {
 
     // Configuración de la base de datos
-    private static final String URL = "jdbc:postgresql://localhost:5432/pasteleria_db";
+    private static final String URL = "jdbc:postgresql://localhost:5432/db_pasteleria";
     private static final String USER = "postgres";
     private static final String PASSWORD = "admin";
 

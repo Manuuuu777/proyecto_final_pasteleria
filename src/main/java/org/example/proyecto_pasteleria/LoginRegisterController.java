@@ -57,11 +57,11 @@ public class LoginRegisterController {
             return;
         }
 
-        String nombreUsuario = validateLogin(email, password);
-        if (nombreUsuario != null) {
+        UserData userData = validateLogin(email, password);
+        if (userData != null) {
             loginMessageLabel.setStyle("-fx-text-fill: green;");
             loginMessageLabel.setText("¡Inicio de sesión exitoso!");
-            abrirPanelPrincipal(nombreUsuario);
+            abrirPanelPrincipal(userData);
         } else {
             loginMessageLabel.setStyle("-fx-text-fill: red;");
             loginMessageLabel.setText("Credenciales incorrectas.");
@@ -84,20 +84,21 @@ public class LoginRegisterController {
             registerMessageLabel.setStyle("-fx-text-fill: green;");
             registerMessageLabel.setText("¡Cuenta creada exitosamente!");
 
-            abrirPanelPrincipal(name);
+            UserData userData = new UserData(name, "cliente", email);
+            abrirPanelPrincipal(userData);
         } else {
             registerMessageLabel.setStyle("-fx-text-fill: red;");
             registerMessageLabel.setText("Error al registrar. El email podría estar en uso.");
         }
     }
 
-    private void abrirPanelPrincipal(String nombreUsuario) {
+    private void abrirPanelPrincipal(UserData userData) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("hello-view.fxml"));
             Parent root = loader.load();
 
             HelloController controller = loader.getController();
-            controller.setUsuarioLogueado(nombreUsuario);
+            controller.setUsuarioLogueado(userData);
 
             Stage stage = (Stage) btnLogin.getScene().getWindow();
             stage.setScene(new Scene(root));
@@ -108,8 +109,11 @@ public class LoginRegisterController {
         }
     }
 
-    private String validateLogin(String email, String password) {
-        String query = "SELECT nombre FROM usuarios WHERE email = ? AND password = ?";
+    private UserData validateLogin(String email, String password) {
+        String query = "SELECT u.nombre, u.correo, r.nombre as rol " +
+                "FROM usuarios u " +
+                "INNER JOIN roles r ON u.id_rol = r.id_rol " +
+                "WHERE u.correo = ? AND u.contrasena = ?";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
@@ -121,7 +125,10 @@ public class LoginRegisterController {
 
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
-                    return rs.getString("nombre");
+                    String nombre = rs.getString("nombre");
+                    String rol = rs.getString("rol");
+                    String correo = rs.getString("correo");
+                    return new UserData(nombre, rol, correo);
                 }
             }
         } catch (SQLException e) {
@@ -131,23 +138,51 @@ public class LoginRegisterController {
     }
 
     private boolean registerUser(String name, String email, String phone, String password) {
-        String query = "INSERT INTO usuarios (nombre, email, telefono, password) VALUES (?, ?, ?, ?)";
+        String query = "INSERT INTO usuarios (nombre, usuario, correo, telefono, contrasena, id_rol) " +
+                "VALUES (?, ?, ?, ?, ?, 4)";
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(query)) {
 
             if (conn == null) return false;
 
+            String usuario = email.split("@")[0];
+
             pstmt.setString(1, name);
-            pstmt.setString(2, email);
-            pstmt.setString(3, phone);
-            pstmt.setString(4, SecurityUtil.hashPassword(password));
+            pstmt.setString(2, usuario);
+            pstmt.setString(3, email);
+            pstmt.setString(4, phone);
+            pstmt.setString(5, SecurityUtil.hashPassword(password));
 
             int rowsAffected = pstmt.executeUpdate();
             return rowsAffected > 0;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
+        }
+    }
+
+    public static class UserData {
+        private final String nombre;
+        private final String rol;
+        private final String correo;
+
+        public UserData(String nombre, String rol, String correo) {
+            this.nombre = nombre;
+            this.rol = rol;
+            this.correo = correo;
+        }
+
+        public String getNombre() {
+            return nombre;
+        }
+
+        public String getRol() {
+            return rol;
+        }
+
+        public String getCorreo() {
+            return correo;
         }
     }
 }
