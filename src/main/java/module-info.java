@@ -1,0 +1,10 @@
+module org.example.proyecto_pasteleria {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+    requires org.controlsfx.controls;
+    requires org.kordamp.bootstrapfx.core;
+
+    opens org.example.proyecto_pasteleria to javafx.fxml;
+    exports org.example.proyecto_pasteleria;
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.proyecto_pasteleria.HelloController">
+   <top>
+      <AnchorPane fx:id="panelHeader" prefHeight="50.0" prefWidth="1000.0" styleClass="header" stylesheets="@../../../estilos/estilos.css" BorderPane.alignment="CENTER" />
+   </top>
+   <left>
+      <VBox maxHeight="-Infinity" prefHeight="650.0" prefWidth="200.0" spacing="5.0" styleClass="sidebar" stylesheets="@../../../estilos/estilos.css" BorderPane.alignment="TOP_LEFT">
+         <children>
+            <ImageView fitHeight="171.0" fitWidth="148.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../iconos/Logo.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="btnDashboard" mnemonicParsing="false" text="Dashboard" />
+            <Button fx:id="btnVentas" mnemonicParsing="false" text="Ventas" />
+            <Button fx:id="btnCompras" mnemonicParsing="false" text="Compras" />
+            <Button fx:id="btnAlmacén" mnemonicParsing="false" text="Almacén" />
+            <Button fx:id="btnProductos" mnemonicParsing="false" text="Productos" />
+            <Button fx:id="btnProveedores" mnemonicParsing="false" text="Proveedores" />
+            <Button fx:id="btnClientes" mnemonicParsing="false" text="Clientes" />
+            <Button fx:id="btnGastos" mnemonicParsing="false" text="Gastos" />
+            <Button fx:id="btnCajaChica" mnemonicParsing="false" text="Caja chica" />
+            <Button fx:id="btnUsuarios" mnemonicParsing="false" text="Usuarios" />
+            <Button fx:id="btnReportes" mnemonicParsing="false" text="Reportes" />
+             <Button fx:id="btnPedidos" onAction="#mostrarGestionPedidos" text="Pedidos" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <AnchorPane fx:id="panelCentral" maxWidth="800.0" prefHeight="650.0" prefWidth="800.0" BorderPane.alignment="CENTER" />
+   </center>
+</BorderPane>
